@@ -24,7 +24,7 @@ modules:
     build-commands:
       - ./rust-toolchain/install.sh --prefix=/run/build/TinyWiiBackupManager/rust --components=rustc,cargo,rust-std-$(uname -m)-unknown-linux-gnu --disable-ldconfig
       - cargo fetch --manifest-path Cargo.toml --frozen
-      - cargo build --config .cargo/dist.toml --frozen --release --no-default-features --features dist-flatpak
+      - cargo build-dist-flatpak
       - install -Dm0755 target/release/TinyWiiBackupManager ${FLATPAK_DEST}/bin/TinyWiiBackupManager
       - install -Dm0644 package/linux/AppDir/usr/share/icons/hicolor/16x16/apps/it.mq1.TinyWiiBackupManager.png ${FLATPAK_DEST}/share/icons/hicolor/16x16/apps/it.mq1.TinyWiiBackupManager.png
       - install -Dm0644 package/linux/AppDir/usr/share/icons/hicolor/32x32/apps/it.mq1.TinyWiiBackupManager.png ${FLATPAK_DEST}/share/icons/hicolor/32x32/apps/it.mq1.TinyWiiBackupManager.png
@@ -37,8 +37,8 @@ modules:
       - install -Dm0644 package/linux/it.mq1.TinyWiiBackupManager.metainfo.xml ${FLATPAK_DEST}/share/metainfo/it.mq1.TinyWiiBackupManager.metainfo.xml
     sources:
       - type: archive
-        url: https://github.com/mq1/TinyWiiBackupManager/archive/refs/tags/v6.2.0.tar.gz
-        sha256: 459c933805562cd8ace4ce46a32ea70c530ec898c6939107100410a875ac4464
+        url: https://github.com/mq1/TinyWiiBackupManager/archive/refs/tags/v6.3.0.tar.gz
+        sha256: 077b25e7e92a28c30e371f0b939e679b4eae5300f014f19231dce57396eb5848
       - cargo-sources.json
 
       # using a specific rust version instead of org.freedesktop.Sdk.Extension.rust-stable, so we can reliably enable linker-plugin-lto
@@ -46,11 +46,11 @@ modules:
         only-arches:
           - x86_64
         dest: rust-toolchain
-        url: https://static.rust-lang.org/dist/rust-1.100.0-x86_64-unknown-linux-gnu.tar.xz
-        sha256: 98ee6bec240e1cfe944f17e7092412dc5ef6e008484bb668c6936d35a7d15acd
+        url: https://static.rust-lang.org/dist/rust-1.100.1-x86_64-unknown-linux-gnu.tar.xz
+        sha256: cf0d1dc00dbccc0bc63ec0bdb3da8bafe3e969cb3fbfa36dc5e6205467a50fea
       - type: archive
         only-arches:
           - aarch64
         dest: rust-toolchain
-        url: https://static.rust-lang.org/dist/rust-1.100.0-aarch64-unknown-linux-gnu.tar.xz
-        sha256: a21f6a21818df07c1e2e7addb570af5444b3fa9dd61e3a207f4fb1c5a5e665c9
+        url: https://static.rust-lang.org/dist/rust-1.100.1-aarch64-unknown-linux-gnu.tar.xz
+        sha256: 480fe52727ce7372f0b2597c24e462bb3f25d1dc534a05c3e003cf7254e69153
